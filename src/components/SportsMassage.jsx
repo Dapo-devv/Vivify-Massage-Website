@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import {
-  Activity, Check, ArrowRight, ArrowLeft, ShieldCheck, AlertCircle,
+  Activity, Check, ArrowRight, ShieldCheck, AlertCircle,
   Building2, Home,
 } from "lucide-react";
 import DateStrip from "./DateStrip";
@@ -12,7 +12,6 @@ const WA_NUMBER = "2347040723894";
 const PAYSTACK_KEY = "pk_live_915663b76742c16f999c99e6251596ee7c5c9584";
 
 // ─── The two sports therapies ────────────────────────────────────────────────
-// Pricing: adjust `studio` / `mobile` amounts here to match your rate card.
 const TECHNIQUES = [
   {
     id: "deep_tissue",
@@ -27,8 +26,8 @@ const TECHNIQUES = [
       "Speeds up athletic recovery",
     ],
     prices: {
-      studio: { 60: 35000, 90: 50000, 120: 65000 },
-      mobile: { 60: 45000, 90: 60000, 120: 75000 },
+      studio: { 60: 40000, 90: 55000, 120: 70000 },
+      mobile: { 60: 50000, 90: 65000, 120: 80000 },
     },
   },
   {
@@ -43,9 +42,10 @@ const TECHNIQUES = [
       "Reduces injury risk",
       "Combines massage with active stretching",
     ],
+    flatDuration: 90, // no duration choice — fixed at 90 min
     prices: {
-      studio: { 60: 40000, 90: 55000, 120: 70000 },
-      mobile: { 60: 50000, 90: 65000, 120: 80000 },
+      studio: 50000,
+      mobile: 60000,
     },
   },
 ];
@@ -94,31 +94,49 @@ export default function SportsMassage({ showToast }) {
   const [booking, setBooking] = useState(null);
 
   const selectedTech = TECHNIQUES.find((t) => t.id === technique);
-  const price = selectedTech ? selectedTech.prices[svcType][minutes] : 0;
+  const isFlat = selectedTech && typeof selectedTech.prices[svcType] !== "object";
+  const sessionMinutes = selectedTech?.flatDuration || minutes;
+
+  const price = !selectedTech
+    ? 0
+    : isFlat
+      ? selectedTech.prices[svcType]
+      : selectedTech.prices[svcType][minutes];
 
   const { available, loading: slotsLoading } = useAvailability({
     date,
     serviceType: svcType,
-    minutes: minutes || 60,
+    minutes: sessionMinutes || 60,
   });
 
   // Scroll to top of card on step change
   useEffect(() => {
-    if (isFirstRender.current) { isFirstRender.current = false; return; }
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
     setErrorMsg("");
     if (!topRef.current) return;
     const headerOffset = window.innerWidth < 768 ? 70 : 90;
-    const y = topRef.current.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+    const y =
+      topRef.current.getBoundingClientRect().top + window.pageYOffset - headerOffset;
     window.scrollTo({ top: Math.max(y, 0), behavior: "smooth" });
   }, [step]);
 
-  // Reset time when date/location/duration changes
-  useEffect(() => { setTime(""); }, [date, svcType, minutes]);
+  // Reset time when date / location / duration changes
+  useEffect(() => {
+    setTime("");
+  }, [date, svcType, sessionMinutes]);
 
-  const customerValid = !!(name && phone.replace(/\D/g, "").length >= 11 && email);
+  const customerValid = !!(
+    name &&
+    phone.replace(/\D/g, "").length >= 11 &&
+    email
+  );
+
   const stepValid = [
     !!technique,
-    !!(svcType && minutes),
+    !!(svcType && sessionMinutes),
     !!sportType,
     !!(date && time),
     customerValid,
@@ -156,7 +174,7 @@ export default function SportsMassage({ showToast }) {
         svcType,
         technique: selectedTech.short,
         techniqueFull: selectedTech.name,
-        minutes,
+        minutes: sessionMinutes,
         sportType,
         focus,
         injuries,
@@ -173,7 +191,7 @@ export default function SportsMassage({ showToast }) {
       ref,
       customerName: name,
       technique: selectedTech.name,
-      minutes,
+      minutes: sessionMinutes,
       price,
       date,
       time,
@@ -238,7 +256,11 @@ export default function SportsMassage({ showToast }) {
           custom_fields: [
             { display_name: "Athlete", variable_name: "athlete", value: name },
             { display_name: "Sport", variable_name: "sport", value: sportType },
-            { display_name: "Technique", variable_name: "technique", value: selectedTech.name },
+            {
+              display_name: "Technique",
+              variable_name: "technique",
+              value: selectedTech.name,
+            },
           ],
         },
         callback: function (response) {
@@ -354,6 +376,7 @@ export default function SportsMassage({ showToast }) {
                 <div className="grid grid-cols-1 gap-4">
                   {TECHNIQUES.map((t) => {
                     const sel = technique === t.id;
+                    const tFlat = typeof t.prices.studio !== "object";
                     return (
                       <button
                         key={t.id}
@@ -397,7 +420,9 @@ export default function SportsMassage({ showToast }) {
                           ))}
                         </ul>
                         <p className="text-sm font-bold text-orange-600 mt-4">
-                          From {fmt(t.prices.studio[60])}
+                          {tFlat
+                            ? fmt(t.prices.studio)
+                            : `From ${fmt(t.prices.studio[60])}`}
                         </p>
                       </button>
                     );
@@ -462,46 +487,49 @@ export default function SportsMassage({ showToast }) {
                   </div>
                 </div>
 
-                <div>
-                  <SLabel>Session Length</SLabel>
-                  <div className="grid grid-cols-3 gap-3">
-                    {[60, 90, 120].map((m) => {
-                      const p = selectedTech?.prices[svcType][m] || 0;
-                      const sel = minutes === m;
-                      return (
-                        <button
-                          key={m}
-                          onClick={() => setMinutes(m)}
-                          className="p-4 rounded-2xl border-2 text-center transition-all"
-                          style={{
-                            borderColor: sel ? "#EA580C" : "#F4F1E9",
-                            background: sel ? "#FFF7ED" : "white",
-                          }}
-                        >
-                          <p
-                            className={`text-2xl font-bold ${sel ? "text-[#2C3531]" : "text-[#A3B19B]"
-                              }`}
-                            style={{ fontFamily: "Cormorant Garamond" }}
+                {/* Duration — only for variable-priced techniques */}
+                {!isFlat && (
+                  <div>
+                    <SLabel>Session Length</SLabel>
+                    <div className="grid grid-cols-3 gap-3">
+                      {[60, 90, 120].map((m) => {
+                        const p = selectedTech?.prices[svcType][m] || 0;
+                        const sel = minutes === m;
+                        return (
+                          <button
+                            key={m}
+                            onClick={() => setMinutes(m)}
+                            className="p-4 rounded-2xl border-2 text-center transition-all"
+                            style={{
+                              borderColor: sel ? "#EA580C" : "#F4F1E9",
+                              background: sel ? "#FFF7ED" : "white",
+                            }}
                           >
-                            {m}
-                          </p>
-                          <p
-                            className={`text-[10px] font-bold uppercase tracking-wider mb-2 ${sel ? "text-orange-600" : "text-[#A3B19B]"
-                              }`}
-                          >
-                            MIN
-                          </p>
-                          <p
-                            className={`text-sm font-bold ${sel ? "text-orange-600" : "text-[#5A6B5D]"
-                              }`}
-                          >
-                            {fmt(p)}
-                          </p>
-                        </button>
-                      );
-                    })}
+                            <p
+                              className={`text-2xl font-bold ${sel ? "text-[#2C3531]" : "text-[#A3B19B]"
+                                }`}
+                              style={{ fontFamily: "Cormorant Garamond" }}
+                            >
+                              {m}
+                            </p>
+                            <p
+                              className={`text-[10px] font-bold uppercase tracking-wider mb-2 ${sel ? "text-orange-600" : "text-[#A3B19B]"
+                                }`}
+                            >
+                              MIN
+                            </p>
+                            <p
+                              className={`text-sm font-bold ${sel ? "text-orange-600" : "text-[#5A6B5D]"
+                                }`}
+                            >
+                              {fmt(p)}
+                            </p>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {selectedTech && (
                   <div className="rounded-2xl p-5 bg-orange-50 border border-orange-200 flex justify-between items-center animate-luxe">
@@ -510,7 +538,7 @@ export default function SportsMassage({ showToast }) {
                         Total
                       </p>
                       <p className="text-sm text-[#5A6B5D]">
-                        {selectedTech.name} · {minutes} min
+                        {selectedTech.name} · {sessionMinutes} min
                       </p>
                     </div>
                     <p
@@ -536,12 +564,9 @@ export default function SportsMassage({ showToast }) {
                         onClick={() => setSportType(s)}
                         className="p-3 rounded-xl border-2 text-center text-sm font-bold transition-all"
                         style={{
-                          borderColor:
-                            sportType === s ? "#EA580C" : "#F4F1E9",
-                          background:
-                            sportType === s ? "#FFF7ED" : "white",
-                          color:
-                            sportType === s ? "#EA580C" : "#5A6B5D",
+                          borderColor: sportType === s ? "#EA580C" : "#F4F1E9",
+                          background: sportType === s ? "#FFF7ED" : "white",
+                          color: sportType === s ? "#EA580C" : "#5A6B5D",
                         }}
                       >
                         {s}
@@ -609,7 +634,7 @@ export default function SportsMassage({ showToast }) {
                     <SLabel>
                       Select Time{" "}
                       <span className="text-orange-600 font-bold ml-2 text-[10px] bg-orange-50 px-2 py-1 rounded-md uppercase tracking-wider">
-                        · {minutes} min
+                        · {sessionMinutes} min
                       </span>
                     </SLabel>
                     <SlotGrid
@@ -672,22 +697,14 @@ export default function SportsMassage({ showToast }) {
                       svcType === "studio" ? "Our Studio" : "Your Location"
                     }
                   />
-                  <SRow icon="⏱" label="Duration" value={`${minutes} min`} />
+                  <SRow icon="⏱" label="Duration" value={`${sessionMinutes} min`} />
                   {sportType && (
                     <SRow icon="🏃" label="Sport" value={sportType} />
                   )}
                   {focus.length > 0 && (
-                    <SRow
-                      icon="🎯"
-                      label="Focus"
-                      value={focus.join(", ")}
-                    />
+                    <SRow icon="🎯" label="Focus" value={focus.join(", ")} />
                   )}
-                  <SRow
-                    icon="📅"
-                    label="Schedule"
-                    value={`${date} · ${time}`}
-                  />
+                  <SRow icon="📅" label="Schedule" value={`${date} · ${time}`} />
                   <div className="flex justify-between items-center pt-5 mt-4 border-t border-orange-200">
                     <span className="text-sm font-bold text-[#2C3531] uppercase tracking-widest">
                       Total
