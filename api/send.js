@@ -12,8 +12,8 @@ function getResend() {
   if (!key) {
     throw new Error(
       "RESEND_API_KEY is not set. Add it to .env.local for local dev, " +
-        "or to Vercel → Settings → Environment Variables for deployed builds. " +
-        "Then restart `vercel dev` or redeploy.",
+      "or to Vercel → Settings → Environment Variables for deployed builds. " +
+      "Then restart `vercel dev` or redeploy.",
     );
   }
   if (!_resend) _resend = new Resend(key);
@@ -35,12 +35,10 @@ const HEADER_HTML_ATHLETE = (title, sub) => `
     <p style="color:#fb923c;margin:6px 0 0;font-size:13px;">${sub}</p>
   </div>`;
 const ROW = (label, value, highlight) =>
-  `<tr><td style="padding:10px 0;color:#64748b;font-size:13px;width:40%;">${label}</td><td style="padding:10px 0;font-weight:600;font-size:${
-    highlight ? "16" : "13"
+  `<tr><td style="padding:10px 0;color:#64748b;font-size:13px;width:40%;">${label}</td><td style="padding:10px 0;font-weight:600;font-size:${highlight ? "16" : "13"
   }px;color:${highlight ? "#0891b2" : "#0f172a"};">${value}</td></tr>`;
 const ROW_ATHLETE = (label, value, highlight) =>
-  `<tr><td style="padding:10px 0;color:#737373;font-size:13px;width:40%;">${label}</td><td style="padding:10px 0;font-weight:600;font-size:${
-    highlight ? "16" : "13"
+  `<tr><td style="padding:10px 0;color:#737373;font-size:13px;width:40%;">${label}</td><td style="padding:10px 0;font-weight:600;font-size:${highlight ? "16" : "13"
   }px;color:${highlight ? "#f97316" : "#0f172a"};">${value}</td></tr>`;
 const TABLE_WRAP = (rows) =>
   `<table style="width:100%;border-collapse:collapse;margin:16px 0;">${rows}</table>`;
@@ -58,31 +56,27 @@ const buildBookingAdminHtml = (d) => {
   const itemRows = items
     .map((it, i) => {
       const addons = (it.addons || []).length
-        ? `<div style="color:#64748b;font-size:11px;margin-top:4px;">+ ${
-            it.addons.length
-          } add-on${it.addons.length > 1 ? "s" : ""}: ${it.addons.join(
-            ", ",
-          )}</div>`
+        ? `<div style="color:#64748b;font-size:11px;margin-top:4px;">+ ${it.addons.length
+        } add-on${it.addons.length > 1 ? "s" : ""}: ${it.addons.join(
+          ", ",
+        )}</div>`
         : "";
       return `
       <tr>
         <td style="padding:12px 0;border-top:1px solid #e2e8f0;">
-          <div style="font-weight:700;color:#0f172a;font-size:14px;">${
-            i + 1
-          }. ${it.serviceName || it.service || "Service"}</div>
+          <div style="font-weight:700;color:#0f172a;font-size:14px;">${i + 1
+        }. ${it.serviceName || it.service || "Service"}</div>
           <div style="color:#64748b;font-size:12px;margin-top:2px;">
-            ${
-              it.svcType === "studio"
-                ? "🏢 Our Home Studio"
-                : "🏠 Your Home or Hotel"
-            } · ⏱ ${it.duration} min · 👤 ${it.therapist || "any"}
+            ${it.svcType === "studio"
+          ? "🏢 Our Home Studio"
+          : "🏠 Your Home or Hotel"
+        } · ⏱ ${it.duration} min · 👤 ${it.therapist || "any"}
           </div>
           ${addons}
-          ${
-            it.date
-              ? `<div style="color:#64748b;font-size:12px;margin-top:2px;">📅 ${it.date} · 🕐 ${it.time}</div>`
-              : ""
-          }
+          ${it.date
+          ? `<div style="color:#64748b;font-size:12px;margin-top:2px;">📅 ${it.date} · 🕐 ${it.time}</div>`
+          : ""
+        }
         </td>
       </tr>`;
     })
@@ -95,11 +89,11 @@ const buildBookingAdminHtml = (d) => {
     <div style="padding:28px 32px;">
       <h2 style="color:#0f172a;font-size:16px;margin:0 0 4px;">Customer</h2>
       ${TABLE_WRAP(
-        ROW("Name", d.customerName) +
-          ROW("Phone", d.customerPhone) +
-          ROW("Email", d.email || "—") +
-          ROW("Reference", d.ref || "—"),
-      )}
+    ROW("Name", d.customerName) +
+    ROW("Phone", d.customerPhone) +
+    ROW("Email", d.email || "—") +
+    ROW("Reference", d.ref || "—"),
+  )}
 
       <h2 style="color:#0f172a;font-size:16px;margin:20px 0 4px;">Services (${items.length})</h2>
       <table style="width:100%;border-collapse:collapse;margin:8px 0;">
@@ -108,11 +102,11 @@ const buildBookingAdminHtml = (d) => {
 
       <h2 style="color:#0f172a;font-size:16px;margin:20px 0 4px;">Payment</h2>
       ${TABLE_WRAP(
-        ROW("Subtotal", fmt(d.subtotal)) +
-          ROW("Payment Type", d.paymentType || "—") +
-          ROW("Payment Ref", d.paymentRef || "—") +
-          ROW("Amount", fmt(d.subtotal), true),
-      )}
+    ROW("Subtotal", fmt(d.subtotal)) +
+    ROW("Payment Type", d.paymentType || "—") +
+    ROW("Payment Ref", d.paymentRef || "—") +
+    ROW("Amount", fmt(d.subtotal), true),
+  )}
 
       <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:14px 16px;margin-top:8px;">
         <p style="color:#166534;font-size:13px;margin:0;">📞 <strong>Action needed:</strong> Call or WhatsApp the customer to confirm their appointment.</p>
@@ -140,27 +134,23 @@ const buildBookingCustomerHtml = (d) => {
     .map((it, i) => {
       const addons = (it.addons || []).length
         ? `<p style="color:#64748b;font-size:12px;margin:6px 0 0;">+ ${it.addons.join(
-            ", ",
-          )}</p>`
+          ", ",
+        )}</p>`
         : "";
       return `
-      <div style="padding:14px 0;${
-        i > 0 ? "border-top:1px solid #e2e8f0;" : ""
-      }">
-        <p style="font-weight:700;color:#0f172a;font-size:15px;margin:0 0 4px;">${
-          it.serviceName || it.service
+      <div style="padding:14px 0;${i > 0 ? "border-top:1px solid #e2e8f0;" : ""
+        }">
+        <p style="font-weight:700;color:#0f172a;font-size:15px;margin:0 0 4px;">${it.serviceName || it.service
         }</p>
         <p style="color:#64748b;font-size:13px;margin:0;">
-          ${
-            it.svcType === "studio"
-              ? "🏢 Our Home Studio"
-              : "🏠 Your Home or Hotel"
-          } · ⏱ ${it.duration} min
+          ${it.svcType === "studio"
+          ? "🏢 Our Home Studio"
+          : "🏠 Your Home or Hotel"
+        } · ⏱ ${it.duration} min
         </p>
-        ${
-          it.date
-            ? `<p style="color:#64748b;font-size:13px;margin:4px 0 0;">📅 ${it.date} · 🕐 ${it.time}</p>`
-            : ""
+        ${it.date
+          ? `<p style="color:#64748b;font-size:13px;margin:4px 0 0;">📅 ${it.date} · 🕐 ${it.time}</p>`
+          : ""
         }
         ${addons}
       </div>`;
@@ -179,9 +169,8 @@ const buildBookingCustomerHtml = (d) => {
 
       <div style="background:#f0f9ff;border-radius:8px;padding:16px;margin-bottom:16px;">
         <p style="color:#0891b2;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:0 0 8px;">Booking Reference</p>
-        <p style="color:#0f172a;font-size:18px;font-weight:700;font-family:monospace;margin:0;">${
-          d.ref || "—"
-        }</p>
+        <p style="color:#0f172a;font-size:18px;font-weight:700;font-family:monospace;margin:0;">${d.ref || "—"
+    }</p>
       </div>
 
       <h2 style="color:#0f172a;font-size:16px;margin:20px 0 0;">Your session${items.length > 1 ? "s" : ""}</h2>
@@ -189,14 +178,14 @@ const buildBookingCustomerHtml = (d) => {
 
       <h2 style="color:#0f172a;font-size:16px;margin:20px 0 4px;">Payment</h2>
       ${TABLE_WRAP(
-        ROW("Amount", fmt(d.subtotal), true) +
-          ROW("Status", paidLabel) +
-          ROW("Ref", d.paymentRef || "—"),
-      )}
+      ROW("Amount", fmt(d.subtotal), true) +
+      ROW("Status", paidLabel) +
+      ROW("Ref", d.paymentRef || "—"),
+    )}
 
       ${NEXT_STEPS(
-        "Our team will reach out on WhatsApp shortly to confirm your therapist and finalise any details. Any questions? Call us at 07040723894.",
-      )}
+      "Our team will reach out on WhatsApp shortly to confirm your therapist and finalise any details. Any questions? Call us at 07040723894.",
+    )}
 
       <div style="text-align:center;margin-top:24px;">
         <a href="https://wa.me/2347040723894" style="display:inline-block;background:#25D366;color:white;text-decoration:none;font-weight:600;font-size:14px;padding:12px 24px;border-radius:8px;">💬 Message us on WhatsApp</a>
@@ -220,57 +209,56 @@ const buildSportsAdminHtml = (d) => {
 <div style="${BASE_STYLE}">
   <div style="max-width:560px;margin:0 auto;background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
     ${HEADER_HTML_ATHLETE(
-      "🏃 Sports Massage Booking",
-      "A sports stretching session was just booked",
-    )}
+    "🏃 Sports Massage Booking",
+    "A sports massage session was just booked",
+  )}
     <div style="padding:28px 32px;">
 
       <h2 style="color:#0f172a;font-size:16px;margin:0 0 4px;">Athlete</h2>
       ${TABLE_WRAP(
-        ROW_ATHLETE("Name", d.customerName) +
-          ROW_ATHLETE("Phone", d.customerPhone) +
-          ROW_ATHLETE("Email", d.email || "—") +
-          ROW_ATHLETE("Reference", d.ref || "—"),
-      )}
+    ROW_ATHLETE("Name", d.customerName) +
+    ROW_ATHLETE("Phone", d.customerPhone) +
+    ROW_ATHLETE("Email", d.email || "—") +
+    ROW_ATHLETE("Reference", d.ref || "—"),
+  )}
 
       <h2 style="color:#0f172a;font-size:16px;margin:20px 0 4px;">Session</h2>
       ${TABLE_WRAP(
-        ROW_ATHLETE("Location", locationLabel) +
-          ROW_ATHLETE("Technique", d.technique || "—") +
-          ROW_ATHLETE("Full Name", d.techniqueFull || "—") +
-          ROW_ATHLETE("Duration", `${d.minutes || 60} minutes`) +
-          ROW_ATHLETE("Therapist", "Male Specialist"),
-      )}
+    ROW_ATHLETE("Location", locationLabel) +
+    ROW_ATHLETE("Technique", d.technique || "—") +
+    ROW_ATHLETE("Full Technique", d.techniqueFull || "—") +
+    ROW_ATHLETE("Duration", `${d.minutes || 60} minutes`) +
+    ROW_ATHLETE("Therapist", "Male Specialist"),
+  )}
 
       <h2 style="color:#0f172a;font-size:16px;margin:20px 0 4px;">Athletic Profile</h2>
       ${TABLE_WRAP(
-        ROW_ATHLETE("Sport", d.sportType || "—") +
-          ROW_ATHLETE(
-            "Target Areas",
-            focus.length ? focus.join(", ") : "Full Body",
-          ),
-      )}
+    ROW_ATHLETE("Sport", d.sportType || "—") +
+    ROW_ATHLETE(
+      "Target Areas",
+      focus.length ? focus.join(", ") : "Full Body",
+    ),
+  )}
 
-      ${
-        d.injuries
-          ? `
+      ${d.injuries
+      ? `
       <h2 style="color:#0f172a;font-size:16px;margin:20px 0 4px;">Recovery Notes</h2>
       <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:14px 16px;">
         <p style="color:#991b1b;font-size:13px;margin:0;line-height:1.5;">${d.injuries}</p>
       </div>`
-          : ""
-      }
+      : ""
+    }
 
       <h2 style="color:#0f172a;font-size:16px;margin:20px 0 4px;">Schedule & Payment</h2>
       ${TABLE_WRAP(
-        ROW_ATHLETE("Date", d.date || "—") +
-          ROW_ATHLETE("Time", d.time || "—") +
-          ROW_ATHLETE("Payment Ref", d.paymentRef || "—") +
-          ROW_ATHLETE("Amount", fmt(d.price), true),
-      )}
+      ROW_ATHLETE("Date", d.date || "—") +
+      ROW_ATHLETE("Time", d.time || "—") +
+      ROW_ATHLETE("Payment Ref", d.paymentRef || "—") +
+      ROW_ATHLETE("Amount", fmt(d.price), true),
+    )}
 
       <div style="background:linear-gradient(135deg,#fff7ed,#ffedd5);border:1px solid #fed7aa;border-radius:8px;padding:14px 16px;margin-top:8px;">
-        <p style="color:#9a3412;font-size:13px;margin:0;">🏃 <strong>Sports Massage:</strong> Confirm the session and review recovery notes before the appointment. Techniques: MET &amp; PNF stretching.</p>
+        <p style="color:#9a3412;font-size:13px;margin:0;">🏃 <strong>Sports Massage:</strong> Confirm the session and review recovery notes before the appointment.</p>
       </div>
     </div>
     ${FOOTER_HTML}
@@ -293,9 +281,9 @@ const buildSportsCustomerHtml = (d) => {
 <div style="${BASE_STYLE}">
   <div style="max-width:560px;margin:0 auto;background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
     ${HEADER_HTML_ATHLETE(
-      "✅ Recovery Session Confirmed",
-      "Your Sports Massage is booked",
-    )}
+    "✅ Recovery Session Confirmed",
+    "Your Sports Massage is booked",
+  )}
     <div style="padding:28px 32px;">
       <p style="color:#334155;font-size:14px;margin:0 0 20px;">
         Hi <strong>${d.customerName}</strong>, your Sports Massage is
@@ -304,34 +292,33 @@ const buildSportsCustomerHtml = (d) => {
 
       <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:16px;margin-bottom:16px;">
         <p style="color:#f97316;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:0 0 8px;">Booking Reference</p>
-        <p style="color:#0f172a;font-size:18px;font-weight:700;font-family:monospace;margin:0;">${
-          d.ref || "—"
-        }</p>
+        <p style="color:#0f172a;font-size:18px;font-weight:700;font-family:monospace;margin:0;">${d.ref || "—"
+    }</p>
       </div>
 
       <h2 style="color:#0f172a;font-size:16px;margin:20px 0 4px;">Your session</h2>
       ${TABLE_WRAP(
-        ROW_ATHLETE("Technique", d.technique || "—") +
-          ROW_ATHLETE("Focus", focus.length ? focus.join(", ") : "Full Body") +
-          ROW_ATHLETE("Duration", `${d.minutes || 60} minutes`) +
-          ROW_ATHLETE("Location", locationLabel) +
-          ROW_ATHLETE("Therapist", "Male Specialist"),
-      )}
+      ROW_ATHLETE("Technique", d.technique || "—") +
+      ROW_ATHLETE("Focus", focus.length ? focus.join(", ") : "Full Body") +
+      ROW_ATHLETE("Duration", `${d.minutes || 60} minutes`) +
+      ROW_ATHLETE("Location", locationLabel) +
+      ROW_ATHLETE("Therapist", "Male Specialist"),
+    )}
 
       <h2 style="color:#0f172a;font-size:16px;margin:20px 0 4px;">When</h2>
       ${TABLE_WRAP(
-        ROW_ATHLETE("Date", d.date || "—") + ROW_ATHLETE("Time", d.time || "—"),
-      )}
+      ROW_ATHLETE("Date", d.date || "—") + ROW_ATHLETE("Time", d.time || "—"),
+    )}
 
       <h2 style="color:#0f172a;font-size:16px;margin:20px 0 4px;">Payment</h2>
       ${TABLE_WRAP(
-        ROW_ATHLETE("Amount", fmt(d.price), true) +
-          ROW_ATHLETE("Status", paidLabel),
-      )}
+      ROW_ATHLETE("Amount", fmt(d.price), true) +
+      ROW_ATHLETE("Status", paidLabel),
+    )}
 
       ${NEXT_STEPS(
-        "Our sports specialist will reach out on WhatsApp to confirm any final details. Remember to hydrate and wear comfortable clothing.",
-      )}
+      "Our sports specialist will reach out on WhatsApp to confirm any final details. Remember to hydrate and wear comfortable clothing.",
+    )}
 
       <div style="text-align:center;margin-top:24px;">
         <a href="https://wa.me/2347040723894" style="display:inline-block;background:#f97316;color:white;text-decoration:none;font-weight:600;font-size:14px;padding:12px 24px;border-radius:8px;">💬 Message the Specialist</a>
@@ -351,16 +338,16 @@ const buildMembershipAdminHtml = (d) => `
     ${HEADER_HTML("👑 New Membership", "A new member just signed up")}
     <div style="padding:28px 32px;">
       ${TABLE_WRAP(
-        ROW("Member", d.name) +
-          ROW("Phone", d.phone) +
-          ROW("Email", d.email) +
-          ROW("Plan", d.plan) +
-          ROW("Monthly massage", d.service) +
-          ROW("Session", d.duration) +
-          ROW("Location", d.location) +
-          ROW("Monthly Fee", fmt(d.monthlyAmount), true) +
-          ROW("Ref", d.ref),
-      )}
+  ROW("Member", d.name) +
+  ROW("Phone", d.phone) +
+  ROW("Email", d.email) +
+  ROW("Plan", d.plan) +
+  ROW("Monthly massage", d.service) +
+  ROW("Session", d.duration) +
+  ROW("Location", d.location) +
+  ROW("Monthly Fee", fmt(d.monthlyAmount), true) +
+  ROW("Ref", d.ref),
+)}
       <div style="background:#fefce8;border:1px solid #fde68a;border-radius:8px;padding:14px 16px;margin-top:8px;">
         <p style="color:#92400e;font-size:13px;margin:0;">📞 Call the member to schedule their first monthly session.</p>
       </div>
@@ -375,18 +362,17 @@ const buildMembershipMemberHtml = (d) => `
     ${HEADER_HTML("👑 Welcome, Member!", "Your monthly membership is active")}
     <div style="padding:28px 32px;">
       <p style="color:#334155;font-size:14px;margin:0 0 20px;">
-        Hi <strong>${d.name}</strong>, welcome to Vivify! Your <strong>${
-          d.plan
-        }</strong> membership is now active — one beautiful massage every month, just for you.
+        Hi <strong>${d.name}</strong>, welcome to Vivify! Your <strong>${d.plan
+  }</strong> membership is now active — one beautiful massage every month, just for you.
       </p>
       ${TABLE_WRAP(
-        ROW("Monthly massage", d.service) +
-          ROW("Session", d.duration) +
-          ROW("Location", d.location) +
-          ROW("Monthly Fee", fmt(d.monthlyAmount), true) +
-          ROW("You save / month", fmt(d.savedPerMonth || 0)) +
-          ROW("Ref", d.ref),
-      )}
+    ROW("Monthly massage", d.service) +
+    ROW("Session", d.duration) +
+    ROW("Location", d.location) +
+    ROW("Monthly Fee", fmt(d.monthlyAmount), true) +
+    ROW("You save / month", fmt(d.savedPerMonth || 0)) +
+    ROW("Ref", d.ref),
+  )}
       <div style="background:#ecfeff;border:1px solid #a5f3fc;border-radius:8px;padding:14px 16px;margin-top:8px;">
         <p style="color:#155e75;font-size:13px;margin:0;"><strong>What's next?</strong> Our team will call you to schedule your first monthly session.</p>
       </div>
@@ -408,25 +394,25 @@ const buildGiftAdminHtml = (d) => `
     <div style="padding:28px 32px;">
       <h2 style="color:#0f172a;font-size:16px;margin:0 0 4px;">Buyer</h2>
       ${TABLE_WRAP(
-        ROW("Name", d.buyerName) +
-          ROW("Phone", d.buyerPhone) +
-          ROW("Email", d.buyerEmail),
-      )}
+  ROW("Name", d.buyerName) +
+  ROW("Phone", d.buyerPhone) +
+  ROW("Email", d.buyerEmail),
+)}
       <h2 style="color:#0f172a;font-size:16px;margin:16px 0 4px;">Recipient</h2>
       ${TABLE_WRAP(
-        ROW("Name", d.recipientName) +
-          ROW("Phone", d.recipientPhone || "—") +
-          ROW("Email", d.recipientEmail || "—"),
-      )}
+  ROW("Name", d.recipientName) +
+  ROW("Phone", d.recipientPhone || "—") +
+  ROW("Email", d.recipientEmail || "—"),
+)}
       <h2 style="color:#0f172a;font-size:16px;margin:16px 0 4px;">Gift Details</h2>
       ${TABLE_WRAP(
-        ROW("Service", d.service) +
-          ROW("Location", d.location) +
-          ROW("Duration", d.duration) +
-          ROW("Caption", `"${d.caption}"`) +
-          ROW("Value", fmt(d.amount), true) +
-          ROW("Reference", d.ref),
-      )}
+  ROW("Service", d.service) +
+  ROW("Location", d.location) +
+  ROW("Duration", d.duration) +
+  ROW("Caption", `"${d.caption}"`) +
+  ROW("Value", fmt(d.amount), true) +
+  ROW("Reference", d.ref),
+)}
       <div style="background:#fdf2f8;border:1px solid #fbcfe8;border-radius:8px;padding:14px 16px;margin-top:8px;">
         <p style="color:#9d174d;font-size:13px;margin:0;">📞 Contact both the buyer and recipient to coordinate the gift card session.</p>
       </div>
@@ -441,25 +427,24 @@ const buildGiftBuyerHtml = (d) => `
     ${HEADER_HTML("🎁 Gift Card Purchased", "Your gift is on its way")}
     <div style="padding:28px 32px;">
       <p style="color:#334155;font-size:14px;margin:0 0 20px;">
-        Hi <strong>${d.buyerName}</strong>, your gift card for <strong>${
-          d.recipientName
-        }</strong> has been purchased successfully. Thank you for the thoughtful gift!
+        Hi <strong>${d.buyerName}</strong>, your gift card for <strong>${d.recipientName
+  }</strong> has been purchased successfully. Thank you for the thoughtful gift!
       </p>
       ${TABLE_WRAP(
-        ROW("Recipient", d.recipientName) +
-          ROW("Service", d.service) +
-          ROW("Location", d.location) +
-          ROW("Duration", d.duration) +
-          ROW("Value", fmt(d.amount), true) +
-          ROW("Reference", d.ref),
-      )}
+    ROW("Recipient", d.recipientName) +
+    ROW("Service", d.service) +
+    ROW("Location", d.location) +
+    ROW("Duration", d.duration) +
+    ROW("Value", fmt(d.amount), true) +
+    ROW("Reference", d.ref),
+  )}
       <div style="background:linear-gradient(135deg,#db2777,#9d174d);border-radius:8px;padding:20px;margin-top:16px;text-align:center;">
         <p style="color:#fbcfe8;font-size:12px;margin:0 0 6px;text-transform:uppercase;letter-spacing:1px;">Personal Message</p>
         <p style="color:white;font-size:15px;font-style:italic;margin:0;">"${d.caption}"</p>
       </div>
       ${NEXT_STEPS(
-        `We'll reach out to ${d.recipientName} to arrange their session. You'll both receive confirmation emails.`,
-      )}
+    `We'll reach out to ${d.recipientName} to arrange their session. You'll both receive confirmation emails.`,
+  )}
     </div>
     ${FOOTER_HTML}
   </div>
@@ -470,9 +455,8 @@ const buildGiftRecipientHtml = (d) => `
   <div style="max-width:560px;margin:0 auto;background:white;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);">
     ${HEADER_HTML("🎁 You've received a gift", "A massage is waiting for you")}
     <div style="padding:36px 32px;text-align:center;">
-      <p style="color:#334155;font-size:15px;margin:0 0 6px;">Hi <strong>${
-        d.recipientName
-      }</strong>,</p>
+      <p style="color:#334155;font-size:15px;margin:0 0 6px;">Hi <strong>${d.recipientName
+  }</strong>,</p>
       <p style="color:#64748b;font-size:14px;margin:0 0 28px;">
         <strong>${d.buyerName}</strong> has gifted you a premium massage experience 💆
       </p>
@@ -490,8 +474,8 @@ const buildGiftRecipientHtml = (d) => `
             <div style="text-align:right;">
               <p style="color:#fbcfe8;font-size:11px;margin:0 0 2px;">Gift Value</p>
               <p style="color:white;font-size:28px;font-weight:700;margin:0;">${fmt(
-                d.amount,
-              )}</p>
+    d.amount,
+  )}</p>
             </div>
           </div>
         </div>
@@ -502,9 +486,8 @@ const buildGiftRecipientHtml = (d) => `
         <p style="color:#166534;font-size:13px;margin:0;line-height:1.6;">Our team will contact you directly to schedule your session at a time that works for you. You can also reach us at <strong>07040723894</strong>.</p>
       </div>
 
-      <p style="color:#94a3b8;font-size:12px;margin:0;">Ref: <span style="font-family:monospace;">${
-        d.ref
-      }</span></p>
+      <p style="color:#94a3b8;font-size:12px;margin:0;">Ref: <span style="font-family:monospace;">${d.ref
+  }</span></p>
 
       <div style="text-align:center;margin-top:24px;">
         <a href="https://wa.me/2347040723894" style="display:inline-block;background:#25D366;color:white;text-decoration:none;font-weight:600;font-size:14px;padding:12px 24px;border-radius:8px;">💬 Book your session</a>
@@ -581,11 +564,9 @@ export default async function handler(req, res) {
         await getResend().emails.send({
           from: FROM_EMAIL,
           to: ADMIN_EMAIL,
-          subject: `📅 New Booking — ${data.customerName} · ${
-            (data.items || []).length
-          } service${(data.items || []).length > 1 ? "s" : ""} (${
-            data.ref || "—"
-          })`,
+          subject: `📅 New Booking — ${data.customerName} · ${(data.items || []).length
+            } service${(data.items || []).length > 1 ? "s" : ""} (${data.ref || "—"
+            })`,
           html: buildBookingAdminHtml(data),
         });
 
@@ -607,9 +588,8 @@ export default async function handler(req, res) {
         await getResend().emails.send({
           from: FROM_EMAIL,
           to: ADMIN_EMAIL,
-          subject: `🏃 Sports Massage — ${data.customerName} · ${
-            data.technique || "MET/PNF"
-          } (${data.ref || "—"})`,
+          subject: `🏃 Sports Massage — ${data.customerName} · ${data.techniqueFull || data.technique || "Session"
+            } (${data.ref || "—"})`,
           html: buildSportsAdminHtml(data),
         });
 
